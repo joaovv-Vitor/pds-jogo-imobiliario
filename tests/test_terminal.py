@@ -19,7 +19,7 @@ class TestIntegracao(unittest.TestCase):
                     importlib.import_module(modulo.name)
 
     def test_comandos_coordenam_partida_e_historico(self):
-        controlador, historico = criar_jogo_demo()
+        controlador, historico = criar_jogo_demo(Configuracao(taxa_fixa=15))
         controlador.executar(InformarDados(Dados(1, 1)))
         controlador.executar(Comprar())
         controlador.executar(InformarDados(Dados(1, 1)))
