@@ -1,8 +1,7 @@
-# Diagrama de classes inicial
+# Diagrama de classes
 
-Representa as classes centrais existentes nesta etapa. Métodos auxiliares,
-exceções e funções livres foram omitidos para legibilidade. O diagrama deve
-evoluir junto do código; não antecipa classes de efeitos especiais ausentes.
+Representa as classes centrais do sistema. Métodos auxiliares, exceções e
+funções livres foram omitidos para legibilidade.
 
 ```mermaid
 classDiagram
@@ -45,6 +44,9 @@ classDiagram
         +oferecer_compra(propriedade) None
         +adquirir(propriedade) None
         +cobrar(proprietario, valor, origem) None
+        +aplicar_premio(valor, origem) None
+        +aplicar_penalidade(valor, origem) None
+        +deslocar_especial(destino, origem, dados) None
         +concluir_turno() None
         +registrar(tipo, descricao) None
     }
@@ -114,6 +116,21 @@ classDiagram
     class PontoPartida {
         +receber_visita(jogo, dados) None
     }
+    class Premio {
+        -_valor int
+        +valor int
+        +receber_visita(jogo, dados) None
+    }
+    class Penalidade {
+        -_valor int
+        +valor int
+        +receber_visita(jogo, dados) None
+    }
+    class Teletransporte {
+        -_destino int
+        +destino int
+        +receber_visita(jogo, dados) None
+    }
 
     class EstrategiaTaxa {
         <<abstract>>
@@ -154,6 +171,8 @@ classDiagram
         +preco_empresa int
         +taxa_fixa int
         +multiplicador_variavel int
+        +valor_premio int
+        +valor_penalidade int
     }
 
     Terminal --> ControladorPartida
@@ -182,6 +201,9 @@ classDiagram
     Propriedade <|-- Imovel
     Propriedade <|-- Empresa
     LugarEspecial <|-- PontoPartida
+    LugarEspecial <|-- Premio
+    LugarEspecial <|-- Penalidade
+    LugarEspecial <|-- Teletransporte
     Propriedade "0..*" --> "0..1" Jogador : proprietario
     Logradouro ..> Jogo : resolve visita
     Empresa --> EstrategiaTaxa : delega calculo
@@ -194,20 +216,3 @@ classDiagram
     Observador <|-- HistoricoTextual
     Publicador ..> Evento
     Observador ..> Evento
-```
-
-## Correspondência dos padrões
-
-| Padrão | Participantes |
-| --- | --- |
-| Strategy | `Empresa`, `EstrategiaTaxa`, `TaxaFixa`, `TaxaVariavel`. |
-| State | `Jogo`, `EstadoPartida`, `AguardandoDados`, `AguardandoCompra`, `Finalizada`. |
-| Command | `Comando`, `InformarDados`, `Comprar`, `RecusarCompra`, `ControladorPartida`, `Jogo`; criação na CLI. |
-| Observer | `Jogo`, `Publicador`, `Observador`, `Evento`, `HistoricoTextual`. |
-
-As propriedades de leitura aparecem como atributos públicos para simplificar
-a notação; não representam setters disponíveis. `vencedor` e `proprietario`
-podem ser `None`. A enumeração das casas é imutável (`tuple`); as entidades
-guardadas nela continuam mutáveis. `Configuracao` e `Dados` são dataclasses
-imutáveis. A função livre `main.criar_jogo_demo` usa `Configuracao` e monta os
-objetos, por isso não existe uma classe de composição no diagrama.
