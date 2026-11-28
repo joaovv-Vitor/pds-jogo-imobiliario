@@ -2,7 +2,9 @@ from collections.abc import Sequence
 
 from jogo_pds.domain.erros import ErroDeRegra
 from jogo_pds.domain.jogador import Jogador
-from jogo_pds.domain.logradouros import Logradouro, PontoPartida, Propriedade
+from jogo_pds.domain.logradouros import (
+    Logradouro, PontoPartida, Propriedade, Teletransporte,
+)
 from jogo_pds.domain.validacao import validar_inteiro
 
 
@@ -14,6 +16,16 @@ class Tabuleiro:
             raise ErroDeRegra("Deve existir exatamente um ponto de partida.")
         if len({id(casa) for casa in casas}) != len(casas):
             raise ErroDeRegra("Cada posição deve conter uma instância distinta de logradouro.")
+
+        for indice, casa in enumerate(casas):
+            if isinstance(casa, Teletransporte):
+                if casa.destino >= len(casas):
+                    raise ErroDeRegra("Destino do teletransporte fora do tabuleiro.")
+                if casa.destino == indice:
+                    raise ErroDeRegra("O teletransporte não pode apontar para a própria casa.")
+                if isinstance(casas[casa.destino], Teletransporte):
+                    raise ErroDeRegra("O teletransporte não pode encadear para outro teletransporte.")
+
         self._casas = tuple(casas)
 
     @property

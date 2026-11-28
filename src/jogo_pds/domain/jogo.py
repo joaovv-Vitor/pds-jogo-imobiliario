@@ -102,6 +102,36 @@ class Jogo:
         self.registrar("pagamento", f"{jogador.nome} pagou {valor} a {proprietario.nome} por {origem}.")
         self.concluir_turno()
 
+    def aplicar_premio(self, valor: int, origem: str) -> None:
+        jogador = self.jogador_atual
+        jogador.creditar(valor)
+        self.registrar("premio", f"{jogador.nome} recebeu prêmio de {valor} créditos em {origem}.")
+        self.concluir_turno()
+
+    def aplicar_penalidade(self, valor: int, origem: str) -> None:
+        jogador = self.jogador_atual
+        adversario = self.jogadores[1 - self._indice_atual]
+        try:
+            jogador.debitar(valor)
+        except SaldoInsuficiente:
+            jogador.eliminar()
+            self._vencedor = adversario
+            self._estado = Finalizada()
+            self.registrar("eliminacao", f"{jogador.nome} não conseguiu pagar penalidade de {valor} em {origem} e foi eliminado.")
+            self.registrar("vitoria", f"{adversario.nome} venceu a demonstração.")
+            return
+        self.registrar("penalidade", f"{jogador.nome} pagou penalidade de {valor} créditos em {origem}.")
+        self.concluir_turno()
+
+    def deslocar_especial(self, destino: int, origem: str, dados: Dados) -> None:
+        if not (0 <= destino < len(self.tabuleiro.casas)):
+            raise ErroDeRegra("Destino do deslocamento especial fora do tabuleiro.")
+        jogador = self.jogador_atual
+        jogador.mover_para(destino)
+        casa = self.tabuleiro.casas[destino]
+        self.registrar("deslocamento", f"{jogador.nome} foi deslocado por {origem} para a posição {destino}: {casa.nome}.")
+        casa.receber_visita(self, dados)
+
     def concluir_turno(self) -> None:
         self._indice_atual = 1 - self._indice_atual
         self._estado = AguardandoDados()

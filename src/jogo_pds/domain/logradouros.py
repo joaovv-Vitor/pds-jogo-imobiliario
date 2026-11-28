@@ -99,3 +99,45 @@ class PontoPartida(LugarEspecial):
     def receber_visita(self, jogo: Jogo, dados: Dados) -> None:
         jogo.registrar("visita_partida", "Parada na Partida, sem crédito adicional ao de passagem.")
         jogo.concluir_turno()
+
+
+class Premio(LugarEspecial):
+    def __init__(self, nome: str, valor: int) -> None:
+        super().__init__(nome)
+        validar_inteiro(valor, "Valor do prêmio")
+        self._valor = valor
+
+    @property
+    def valor(self) -> int:
+        return self._valor
+
+    def receber_visita(self, jogo: Jogo, dados: Dados) -> None:
+        jogo.aplicar_premio(self._valor, self.nome)
+
+
+class Penalidade(LugarEspecial):
+    def __init__(self, nome: str, valor: int) -> None:
+        super().__init__(nome)
+        validar_inteiro(valor, "Valor da penalidade")
+        self._valor = valor
+
+    @property
+    def valor(self) -> int:
+        return self._valor
+
+    def receber_visita(self, jogo: Jogo, dados: Dados) -> None:
+        jogo.aplicar_penalidade(self._valor, self.nome)
+
+
+class Teletransporte(LugarEspecial):
+    def __init__(self, nome: str, destino: int) -> None:
+        super().__init__(nome)
+        validar_inteiro(destino, "Destino do teletransporte")
+        self._destino = destino
+
+    @property
+    def destino(self) -> int:
+        return self._destino
+
+    def receber_visita(self, jogo: Jogo, dados: Dados) -> None:
+        jogo.deslocar_especial(self._destino, self.nome, dados)
