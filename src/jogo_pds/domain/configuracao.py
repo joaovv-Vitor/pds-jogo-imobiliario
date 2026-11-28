@@ -14,6 +14,8 @@ class Configuracao:
     preco_empresa: int = 100
     taxa_fixa: int = 40
     multiplicador_variavel: int = 6
+    valor_premio: int = 50
+    valor_penalidade: int = 45
 
     def __post_init__(self) -> None:
         for campo in fields(self):
