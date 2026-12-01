@@ -55,6 +55,33 @@ class TestIntegracao(unittest.TestCase):
         self.assertIsInstance(controlador.jogo.estado, Finalizada)
         self.assertIn("Vencedor: Jogador 1", "\n".join(saidas))
 
+    def test_tabuleiro_padrao_exibe_casas_especiais_ate_a_vitoria(self):
+        controlador, historico = criar_jogo_demo()
+        entradas = iter([
+            "dados 6 5", "dados 5 1", "comprar", "dados 6 4", "comprar",
+            "dados 5 3", "comprar", "dados 3 3", "dados 4 2", "comprar",
+            "dados 1 4", "dados 2 2",
+        ])
+        saidas = []
+        Terminal(controlador, historico, lambda _: next(entradas), saidas.append).executar()
+        texto = "\n".join(saidas)
+        for trecho in (
+            "[penalidade] Jogador 1 pagou penalidade de 70",
+            "Oferta: Rua do Sol, 80 créditos",
+            "[bonus] Jogador 1 recebeu 5",
+            "[premio] Jogador 1 recebeu prêmio de 20 créditos",
+            "[deslocamento] Jogador 2 foi deslocado por Atalho Metropolitano para a posição 7",
+            "[pagamento] Jogador 1 pagou 30 a Jogador 2 por Companhia de Energia",
+            "[eliminacao] Jogador 2 não conseguiu pagar penalidade de 70 em Taxa Municipal",
+            "Vencedor: Jogador 1",
+        ):
+            with self.subTest(trecho=trecho):
+                self.assertIn(trecho, texto)
+        jogo = controlador.jogo
+        self.assertIsInstance(jogo.estado, Finalizada)
+        self.assertEqual(tuple(j.saldo for j in jogo.jogadores), (150, 55))
+        self.assertTrue(jogo.jogadores[1].eliminado)
+
     def test_terminal_trata_fim_da_entrada_e_interrupcao(self):
         for interrupcao in (EOFError, KeyboardInterrupt):
             with self.subTest(interrupcao=interrupcao):

@@ -29,7 +29,7 @@ class Jogo:
         self._indice_atual = 0
         self._estado: EstadoPartida = AguardandoDados()
         self._vencedor: Jogador | None = None
-        self.registrar("inicio", "Demonstração iniciada com dois jogadores.")
+        self.registrar("inicio", "Partida iniciada com dois jogadores.")
 
     @property
     def jogadores(self) -> tuple[Jogador, ...]:
@@ -97,7 +97,7 @@ class Jogo:
             self._vencedor = proprietario
             self._estado = Finalizada()
             self.registrar("eliminacao", f"{jogador.nome} não conseguiu pagar {valor} por {origem} e foi eliminado.")
-            self.registrar("vitoria", f"{proprietario.nome} venceu a demonstração.")
+            self.registrar("vitoria", f"{proprietario.nome} venceu a partida.")
             return
         self.registrar("pagamento", f"{jogador.nome} pagou {valor} a {proprietario.nome} por {origem}.")
         self.concluir_turno()
@@ -118,7 +118,7 @@ class Jogo:
             self._vencedor = adversario
             self._estado = Finalizada()
             self.registrar("eliminacao", f"{jogador.nome} não conseguiu pagar penalidade de {valor} em {origem} e foi eliminado.")
-            self.registrar("vitoria", f"{adversario.nome} venceu a demonstração.")
+            self.registrar("vitoria", f"{adversario.nome} venceu a partida.")
             return
         self.registrar("penalidade", f"{jogador.nome} pagou penalidade de {valor} créditos em {origem}.")
         self.concluir_turno()

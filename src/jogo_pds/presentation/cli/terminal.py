@@ -39,7 +39,7 @@ class Terminal:
         self._linhas_exibidas = 0
 
     def executar(self) -> None:
-        self._saida("Jogo PDS — base inicial de demonstração, regras especiais ainda pendentes.")
+        self._saida("Jogo PDS — partida local para dois jogadores.")
         self._saida(self.AJUDA)
         self._saida("Posições do tabuleiro (percurso circular):")
         for posicao, casa in enumerate(self._controlador.jogo.tabuleiro.casas):
@@ -52,10 +52,10 @@ class Terminal:
             try:
                 texto = self._entrada("> ").strip().lower()
             except (EOFError, KeyboardInterrupt):
-                self._saida("\nDemonstração encerrada sem declarar vencedor; nada foi salvo.")
+                self._saida("\nPartida encerrada sem declarar vencedor.")
                 return
             if texto == "sair":
-                self._saida("Demonstração encerrada sem declarar vencedor; nada foi salvo.")
+                self._saida("Partida encerrada sem declarar vencedor.")
                 return
             if texto == "ajuda":
                 self._saida(self.AJUDA)
