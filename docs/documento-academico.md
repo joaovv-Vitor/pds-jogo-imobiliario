@@ -1,30 +1,20 @@
 # Relatório técnico — Jogo Imobiliário de PDS
 
-> Preencher os campos da capa com os dados institucionais e os nomes dos
-> integrantes antes da entrega.
-
 ## Capa
 
-**[NOME DA INSTITUIÇÃO]**
+**Universidade Federal do Ceará - Campus Quixadá**
 
-**[CURSO]**
-
-**Projeto e Desenvolvimento de Software — [TURMA / PERÍODO]**
+**Sistemas de Informação**
 
 **Jogo de tabuleiro para dois jogadores: arquitetura orientada a objetos e
 aplicação de padrões GoF em Python**
 
 Integrantes:
 
-- [NOME COMPLETO DO INTEGRANTE 1 — MATRÍCULA, SE EXIGIDA]
-- [NOME COMPLETO DO INTEGRANTE 2 — MATRÍCULA, SE EXIGIDA]
-- [ACRESCENTAR TODOS OS DEMAIS INTEGRANTES]
+- João Vitor Rodrigues Laurindo — 555043
+- Kaio Davidson Santos Sampaio — 554698
 
-Docente: [NOME DA PROFESSORA]
-
-[CIDADE]
-
-[DATA / ANO]
+Docente: Paulyne Matthews Jucá
 
 ---
 
