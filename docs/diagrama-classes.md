@@ -173,6 +173,8 @@ classDiagram
         +multiplicador_variavel int
         +valor_premio int
         +valor_penalidade int
+        +preco_avenida_central int
+        +aluguel_avenida_central int
     }
 
     Terminal --> ControladorPartida
@@ -216,3 +218,4 @@ classDiagram
     Observador <|-- HistoricoTextual
     Publicador ..> Evento
     Observador ..> Evento
+```

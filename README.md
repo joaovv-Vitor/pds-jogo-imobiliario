@@ -1,25 +1,54 @@
-# pds-jogo-imobiliario
+# Jogo Imobiliário de PDS
 
-Projeto acadêmico de Projeto e Desenvolvimento de Software (PDS): jogo de
-tabuleiro para **exatamente dois jogadores**, com interação pelo terminal e
-aplicação de quatro padrões GoF.
+Jogo de tabuleiro para **dois jogadores no mesmo terminal**, desenvolvido na
+disciplina de Projeto e Desenvolvimento de Software. Os jogadores informam os
+resultados de dois dados de seis lados, compram imóveis e empresas e recebem
+pagamentos quando o adversário visita suas propriedades.
 
-Esta é uma **base inicial executável**, com tabuleiro reduzido de demonstração.
-Há turnos, dados manuais, compras opcionais, cobranças, bônus de passagem e
-eliminação por cobrança impagável. O catálogo definitivo de casas, os efeitos
-especiais de movimento/saldo e o balanceamento ainda estão pendentes. Não há
-interface gráfica, serviço web, banco de dados ou persistência.
+O [tabuleiro circular](docs/documento-academico.md#catálogo-do-tabuleiro) tem 12 casas, com bônus de
+passagem pela Partida, prêmio, penalidades e teletransporte. Uma cobrança
+obrigatória impagável encerra a partida com a vitória do outro jogador.
 
-## Execução
+## Tecnologias utilizadas
 
-Requer Python **3.11 ou superior**. Não há dependências externas em execução.
-A partir da raiz do repositório, sem instalar pacotes:
+- **Python 3.11 ou superior** e biblioteca padrão para execução.
+- **`unittest`** para testes de regras e integração com o terminal.
+- **Markdown e Mermaid** para documentação e diagramas.
+
+## Arquitetura
+
+| Camada | Responsabilidade |
+| --- | --- |
+| Apresentação | Interpreta os comandos do terminal e exibe o tabuleiro, os portfólios e o histórico. |
+| Aplicação | Encaminha cada comando ao jogo e acumula os eventos para exibição. |
+| Domínio | Resolve turnos, movimentos, compras, cobranças e efeitos das casas especiais. |
+
+A aplicação usa **Strategy** para as taxas das empresas, **State** para as fases
+da partida, **Command** para as ações do terminal e **Observer** para registrar
+os acontecimentos. A [visão da arquitetura](docs/documento-academico.md#2-arquitetura-do-projeto) detalha as
+dependências e a estrutura do código.
+
+## Como executar
+
+Na raiz do repositório, com Python instalado:
 
 ```sh
 PYTHONPATH=src python3 -m jogo_pds
 ```
 
-Alternativamente, em ambiente virtual:
+| Comando | Ação |
+| --- | --- |
+| `dados 2 3` | Informa os dois resultados e avança pela soma. |
+| `comprar` | Aceita a oferta da casa atual, se houver saldo. |
+| `recusar` | Encerra o turno sem adquirir a propriedade oferecida. |
+| `ajuda` | Mostra os comandos disponíveis. |
+| `sair` | Encerra a sessão antes do fim da partida. |
+
+Uma tentativa de compra sem saldo mantém a oferta aberta. O terminal mostra
+quem joga, a posição e o portfólio de cada participante e as mudanças de saldo.
+
+<details>
+<summary>Instalação opcional em ambiente virtual</summary>
 
 ```sh
 python3 -m venv .venv
@@ -28,64 +57,37 @@ python3 -m pip install -e .
 jogo-pds
 ```
 
-A instalação usa `setuptools` apenas para empacotamento. A primeira forma de
-execução e os testes usam somente a biblioteca padrão e dispensam instalação.
+A instalação usa `setuptools` para empacotamento. O comando com
+`PYTHONPATH=src` roda diretamente a partir do código-fonte.
 
-Comandos no terminal: `dados 2 3`, `comprar`, `recusar`, `ajuda` e `sair`.
-Informe os dois dados somente quando solicitado; a compra pode ser aceita ou
-recusada. Uma compra sem saldo mantém a oferta aberta para que seja recusada.
-`sair` encerra a demonstração sem declarar vencedor e sem salvar a partida.
+</details>
 
-O terminal mostra o estado, o jogador da vez, a posição, o saldo e as aquisições
-dos dois jogadores, além do histórico de acontecimentos.
-
-## Organização
-
-```text
-src/jogo_pds/
-  domain/                   Entidades, regras e configuração da demonstração
-    taxas/                  Strategy: taxa fixa e variável das empresas
-    estados/                State: etapas e ações permitidas
-    eventos/                Observer: evento, publicador e contrato do observador
-  application/
-    commands/               Command: informar dados, comprar, recusar
-    controllers/            Encaminhamento dos comandos ao domínio
-    historico.py            Observador que acumula o histórico textual
-  presentation/cli/         Entrada, validação textual e saída pelo terminal
-  main.py                   Composição dos objetos e ponto de entrada
-docs/                       Requisitos, arquitetura, decisões e entrega acadêmica
-tests/                      Testes das regras efetivamente implementadas
-```
-
-As dependências apontam da apresentação para a aplicação e para o domínio.
-O domínio não importa apresentação nem aplicação. Os padrões ficam junto das
-responsabilidades que atendem; não existe uma pasta genérica de padrões.
-
-## Verificação
+## Testes e demonstração
 
 ```sh
 PYTHONPATH=src python3 -m unittest discover -s tests -v
-PYTHONPATH=src python3 -m compileall -q src tests
-printf 'dados 1 1\nrecusar\nsair\n' | PYTHONPATH=src python3 -m jogo_pds
 ```
 
-Os parâmetros de valores ficam em `domain/configuracao.py`; a montagem do
-tabuleiro de demonstração está em `main.py`. Os valores são créditos inteiros.
-Não há promessa de duração ou equilíbrio das partidas nesta etapa.
+O [roteiro de oito turnos](docs/documento-academico.md#roteiro-de-demonstração)
+mostra compra, pagamento ao adversário, passagem pela Partida, efeitos de
+lugares especiais e eliminação. O relatório também registra os valores e
+os resultados da calibração.
 
-## Documentação e entrega
+## Objetivo acadêmico
 
-- [Requisitos e pendências](docs/requisitos.md).
-- [Arquitetura e participantes dos quatro padrões](docs/arquitetura.md).
-- [Decisões e limites da etapa](docs/decisoes.md).
-- [Diagrama de classes Mermaid](docs/diagrama-classes.md).
-- [Modelo do documento acadêmico e capa](docs/documento-academico.md).
+O projeto exercita arquitetura em camadas, injeção de dependências e padrões
+GoF em um jogo local. O relatório apresenta exemplos retirados do código,
+discute os princípios SOLID e registra evidências dos cenários testados.
 
-A entrega final deverá reunir código, diagrama e documento com os nomes reais
-de todos os integrantes em um ZIP. O modelo ainda precisa ser preenchido e
-revisado pela equipe; o ZIP final não é produzido nesta etapa.
+- [Relatório técnico e divisão do trabalho](docs/documento-academico.md)
+- [Diagrama de classes](docs/diagrama-classes.md) e [diagramas de sequência](docs/diagramas/fluxos-da-partida.md)
+- [Requisitos e rastreabilidade](docs/documento-academico.md#11-rastreabilidade-dos-requisitos)
 
 ## Contribuição
 
-Use mensagens de commit no formato `tipo(escopo): descrição`, com descrição em
-português. Os tipos, escopos e exemplos estão no [guia de contribuição](CONTRIBUTING.md).
+A equipe usa mensagens no formato `tipo(escopo): descrição`, com escopo
+opcional. Escolha um tipo em inglês, como `feat`, `fix`, `docs`, `refactor`,
+`test`, `style`, `build` ou `chore`. Escreva a descrição em português com
+um verbo de ação, como `fix(domain): impede saldo negativo em cobranças`.
+Ao alterar o código, rode os testes acima. Ao editar a documentação, confira
+os links e os diagramas com a implementação.
